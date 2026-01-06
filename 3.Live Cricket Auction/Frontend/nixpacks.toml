@@ -1,0 +1,11 @@
+[phases.setup]
+nixPkgs = ["nodejs_18", "npm-9_x"]
+
+[phases.install]
+cmds = ["npm ci"]
+
+[phases.build]
+cmds = ["GENERATE_SOURCEMAP=false NODE_OPTIONS=--max_old_space_size=4096 npm run build"]
+
+[start]
+cmd = "npx serve -s build -l $PORT"
